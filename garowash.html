@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Garowash — химчистка автомобилей в Подольске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#0b111c;--line:#17233a;--blue:#2a6fd6;--blue2:#1b4a97;--text:#fff;--muted:#9fb0cc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Montserrat,"Segoe UI",Arial,sans-serif;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;gap:12px}
+.logo{font-weight:800;letter-spacing:.5px;font-size:20px}
+nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav a:hover{color:#fff}
+.btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;padding:12px 24px;border-radius:30px;font-size:15px;border:0;cursor:pointer}
+.btn:hover{background:#3a80ea}
+.btn.o{background:transparent;border:1px solid var(--blue);color:#fff}
+.hero{position:relative;overflow:hidden;text-align:center;padding:70px 5vw 80px}
+.hero .car{display:block;width:min(520px,80%);margin:0 auto}
+.hero h1{font-size:clamp(44px,9vw,84px);font-weight:800;margin:6px 0 0;letter-spacing:1px;line-height:1.05}
+.hero .sub{color:var(--blue);font-size:clamp(15px,2.6vw,22px);font-weight:600;letter-spacing:2px;margin:6px 0 26px}
+.hero p.lead{max-width:560px;margin:0 auto 28px;color:var(--muted)}
+.hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+section{padding:64px 5vw;max-width:1100px;margin:0 auto}
+h2{font-size:clamp(24px,4.5vw,36px);margin:0 0 8px;font-weight:800}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--blue);margin-top:10px;border-radius:2px}
+.intro{color:var(--muted);max-width:720px;margin:14px 0 30px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.g2>*{flex:0 1 calc(50% - 8px);min-width:280px}
+.g5>*{flex:0 0 100%}
+@media(min-width:480px){.g5>*{flex:0 0 calc(50% - 8px)}}
+@media(min-width:700px){.g5>*{flex:0 0 calc((100% - 32px)/3)}.g5.steps>*{flex:0 0 calc(50% - 8px)}}
+@media(min-width:1000px){.g5.steps>*{flex:0 0 calc((100% - 48px)/4)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.cls{text-align:center}
+.cls .k{display:inline-block;background:var(--blue2);border-radius:8px;padding:2px 12px;font-weight:800;margin-bottom:10px}
+.cls .p{font-size:30px;font-weight:800;margin:4px 0}
+.cls .t{font-size:14px;color:var(--muted)}
+.cls .ex{font-size:12px;color:#6f819f;margin-top:10px}
+.note{font-size:13px;color:#7c8ead;margin-top:18px;border-left:3px solid var(--blue);padding-left:12px}
+ul.chk{list-style:none;margin:0;padding:0;columns:2 280px;column-gap:30px}
+ul.chk li{padding:7px 0 7px 28px;position:relative;break-inside:avoid;font-size:15px}
+ul.chk li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:8px;border-left:3px solid var(--blue);border-bottom:3px solid var(--blue);transform:rotate(-45deg)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row b{color:var(--blue);white-space:nowrap}
+.row small{display:block;color:var(--muted);font-size:13px}
+.bonus{border-color:var(--blue);background:linear-gradient(160deg,#0d1b34,var(--card))}
+.steps{counter-reset:s}
+.steps .card{position:relative;padding-top:50px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:-4px;left:20px;width:44px;height:44px;border-radius:0 0 12px 12px;background:var(--blue);display:grid;place-items:center;font-weight:800;font-size:20px}
+.ph{aspect-ratio:4/3;border:1px dashed var(--blue2);border-radius:16px;display:grid;place-items:center;color:#5f759b;font-size:14px;background:var(--card)}
+.contact{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+footer{text-align:center;color:#5f759b;font-size:13px;padding:30px 5vw 40px;border-top:1px solid var(--line)}
+@media(max-width:700px){nav{display:none}.hero{padding-top:50px}}
+.hero>*{position:relative;z-index:1}
+.hero>.bg,.hero>.edge{position:absolute}
+.bg{inset:0;z-index:0}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}
+.bg img.on{opacity:.5}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.2) 40%,#000)}
+.edge{display:none;width:min(30vw,420px);bottom:6%}
+.edge.l{left:-8%;transform:rotate(-6deg)}.edge.r{right:-8%;transform:scaleX(-1) rotate(-6deg)}
+@media(min-width:1000px){.edge{display:block}}
+.gal{position:relative;margin-top:24px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--blue) var(--card);padding:4px 2px 14px}
+.track img{flex:none;width:min(520px,86%);height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center 40%;border-radius:16px;scroll-snap-align:center;background:var(--card)}
+.nv{position:absolute;top:calc(50% - 20px);transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(42,111,214,.92);color:#fff;font-size:26px;cursor:pointer;z-index:2}
+.nv.p{left:-10px}.nv.n{right:-10px}
+.gw{position:relative}
+.gw>.nv{display:none}
+@media(max-width:699px){
+.gw>.nv{display:block;width:38px;height:38px;font-size:22px}
+.gw>.nv.p{left:-6px}.gw>.nv.n{right:-6px}
+.grid{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 0 10px}
+.grid::-webkit-scrollbar{display:none}
+.grid>*{flex:0 0 86%;min-width:0;scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><img src="img/logo-blue.png" alt="" style="height:22px;vertical-align:-4px;margin-right:8px">GAROWASH</a>
+  <nav><a href="#prices">Цены</a><a href="#included">Что входит</a><a href="#select">Выборочная</a><a href="#extra">Допуслуги</a><a href="#contact">Контакты</a></nav>
+  <a class="btn" href="tel:+79057330244">Позвонить</a>
+</header>
+
+<div class="hero" id="top">
+  <div class="bg"><img src="img/hero1.jpg" alt=""><img src="img/hero2.jpg" alt=""><img src="img/hero3.jpg" alt=""><img src="img/hero4.jpg" alt=""></div>
+  <img class="edge l" src="img/logo-blue.png" alt=""><img class="edge r" src="img/logo-blue.png" alt="">
+  <img class="car" src="img/logo-white.png" alt="Garowash">
+  <h1>GAROWASH</h1>
+  <div class="sub">ХИМЧИСТКА АВТОМОБИЛЕЙ</div>
+  <p class="lead">Комплексная и выборочная химчистка салона. Подольск. Честная цена, без скрытых платежей.</p>
+  <div class="cta"><a class="btn" href="#prices">Смотреть цены</a><a class="btn o" href="#contact">Записаться</a></div>
+</div>
+
+<section id="honest">
+  <h2>Честный подход к каждому клиенту</h2>
+  <p class="intro">Мы ценим ваше доверие, поэтому придерживаемся простого принципа: никаких скрытых платежей и неожиданных доплат.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Всё включено</h3><p>В стоимость уже входит работа со всеми стандартными и повседневными загрязнениями. Доплата берётся только за действительно сложные и сильные загрязнения, требующие дополнительного времени.</p></div>
+    <div class="card"><h3>Работаем на результат</h3><p>Перед началом работ оцениваем состояние салона и согласовываем возможные расходы. Вы заранее знаете, за что платите, и цена не изменится неожиданно.</p></div>
+    <div class="card bonus"><h3>Бонусы клиентам</h3><p>При заказе комплексной или выборочной химчистки в подарок: обработка пластиковых элементов салона специальной полиролью и консервирование кожаных элементов.</p></div>
+  </div>
+</section>
+
+<section id="prices">
+  <h2>Классы автомобилей</h2>
+  <p class="intro">Стоимость комплексной химчистки зависит от класса автомобиля.</p>
+  <div class="grid g5">
+    <div class="card cls"><span class="k">S</span><div class="p">7&nbsp;990&nbsp;₽</div><div class="t">Малогабаритные авто</div><div class="ex">Volkswagen Polo, Kia Rio, Hyundai Solaris</div></div>
+    <div class="card cls"><span class="k">M</span><div class="p">8&nbsp;990&nbsp;₽</div><div class="t">Малогабаритные кроссоверы</div><div class="ex">Hyundai Creta, Renault Kaptur, Kia Sportage</div></div>
+    <div class="card cls"><span class="k">L</span><div class="p">9&nbsp;990&nbsp;₽</div><div class="t">Среднегабаритные авто</div><div class="ex">BMW 5 Series, Mercedes-Benz E-class, Toyota Camry</div></div>
+    <div class="card cls"><span class="k">XL</span><div class="p">10&nbsp;990&nbsp;₽</div><div class="t">Среднегабаритные кроссоверы и внедорожники</div><div class="ex">Toyota Land Cruiser, BMW X7, Mercedes-Benz GLS</div></div>
+    <div class="card cls"><span class="k">XXL</span><div class="p">11&nbsp;990&nbsp;₽</div><div class="t">Минивэны</div><div class="ex">Volkswagen Multivan, Mercedes-Benz V-class, Kia Carnival</div></div>
+  </div>
+  <p class="note">Примечание: при сильном и сложном загрязнении (застарелые пятна, большое количество въевшейся грязи) стоимость рассчитывается индивидуально после оценки состояния автомобиля (доплата от 1&nbsp;000&nbsp;₽).</p>
+</section>
+
+<section id="included">
+  <h2>Что входит в комплексную химчистку</h2>
+  <p class="intro">Для всех классов автомобилей.</p>
+  <ul class="chk">
+    <li>Тщательная уборка всего салона</li><li>Тщательная сухая и влажная уборка</li><li>Очистка всех труднодоступных мест</li><li>Очистка всех поверхностей с учётом материала</li>
+    <li>Очистка потолка со стойками лобового стекла, центральными стойками и стойками заднего стекла</li><li>Очистка торпедо, руля, центральной консоли и подлокотника</li><li>Очистка дверных карт</li><li>Очистка ремней безопасности</li>
+    <li>Очистка сидений</li><li>Очистка пола и ковриков</li><li>Очистка стёкол изнутри</li><li>Очистка багажника</li>
+  </ul>
+  <p class="note">Примечание: исполнитель не несёт ответственности за дефекты материалов и скрытые повреждения, существовавшие до начала оказания услуг и не выявленные при первоначальном осмотре автомобиля.</p>
+</section>
+
+<section id="select">
+  <h2>Выборочная химчистка</h2>
+  <p class="intro">Для всех классов автомобилей. Выберите только то, что нужно.</p>
+  <div class="card">
+    <div class="row"><span>Потолок (+ стойки лобового стекла, центральные и заднего стекла)</span><b>3&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Передние сиденья</span><b>2&nbsp;990&nbsp;₽</b></div>
+    <div class="row"><span>Задний диван</span><b>3&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Третий ряд сидений</span><b>2&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Торпедо, руль, центральная консоль, подлокотник</span><b>2&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Дверные карты (комплект)</span><b>2&nbsp;990&nbsp;₽</b></div>
+    <div class="row"><span>Ремни безопасности (пара)</span><b>1&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Пол (+ резиновые коврики)</span><b>3&nbsp;490&nbsp;₽</b></div>
+    <div class="row"><span>Ворсовые коврики (комплект)</span><b>1&nbsp;990&nbsp;₽</b></div>
+    <div class="row" style="border:0"><span>Багажник</span><b>2&nbsp;490&nbsp;₽</b></div>
+  </div>
+  <p class="note">Примечание: при заказе выборочной химчистки элемента в стоимость автоматически входит его полная сухая и влажная уборка с тщательной очисткой.</p>
+</section>
+
+<section id="extra">
+  <h2>Дополнительные услуги</h2>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card"><h3>Озонатор и нейтрализатор запахов — 1&nbsp;490&nbsp;₽</h3><p>Дополнительная обработка салона для борьбы с бактериями, вирусами и стойкими неприятными запахами.</p></div>
+    <div class="card"><h3>Поддержание чистоты салона</h3><p>Комплексная поддерживающая уборка для удаления повседневных загрязнений, когда глубокая химчистка не нужна: пылесос, потолок, сиденья, коврики, пол, багажник, стёкла изнутри.</p>
+      <p style="margin-top:12px;color:#fff"><b>S</b> 3&nbsp;490 · <b>M</b> 3&nbsp;990 · <b>L</b> 4&nbsp;490 · <b>XL</b> 4&nbsp;990 · <b>XXL</b> 5&nbsp;490&nbsp;₽</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>Как записаться</h2>
+  <div class="grid g5 steps" style="margin-top:30px">
+    <div class="card"><p>Напишите в любой удобный мессенджер или позвоните по указанному номеру.</p></div>
+    <div class="card"><p>Сообщите марку и модель автомобиля, а также услугу, которую хотите заказать.</p></div>
+    <div class="card"><p>Оценка состояния салона по фотографиям или непосредственно при вашем приезде.</p></div>
+    <div class="card"><p>Определение окончательной стоимости и согласование удобной даты и времени.</p></div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>Примеры работ</h2>
+  <div class="gal"><button class="nv p" aria-label="Назад">‹</button><div class="track" id="track"></div><button class="nv n" aria-label="Вперёд">›</button></div>
+  <p class="note" id="gnote" hidden>Добавьте фото в папку works рядом с index.html: 1.jpg, 2.jpg, 3.jpg и т. д. — они появятся здесь сами.</p>
+</section>
+
+<section id="contact">
+  <h2>Контакты</h2>
+  <p class="intro">г. Подольск<br>Телефон и WhatsApp: 8&nbsp;(905)&nbsp;733-02-44<br>Telegram: @G_AR_O</p>
+  <div class="contact">
+    <a class="btn" href="tel:+79057330244">Позвонить</a>
+    <a class="btn o" href="https://wa.me/79057330244">WhatsApp</a>
+    <a class="btn o" href="https://t.me/G_AR_O">Telegram</a>
+  </div>
+  <img src="img/logo-blue.png" alt="" style="display:block;width:min(380px,80%);margin-top:34px">
+</section>
+
+<footer>© Garowash · химчистка автомобилей · Подольск</footer>
+<script>
+(function(){
+var s=[].slice.call(document.querySelectorAll('.bg img')),i=0;
+if(s.length){s[0].classList.add('on');setInterval(function(){s[i].classList.remove('on');i=(i+1)%s.length;s[i].classList.add('on')},5000)}
+var tr=document.getElementById('track'),E=['jpg','jpeg','png','webp','JPG','JPEG','PNG','WEBP'],R=/\.(jpe?g|png|webp|gif|avif)$/i;
+function add(u){var m=new Image();m.loading='lazy';m.alt='Пример работы';m.src=u;tr.appendChild(m)}
+function fin(){if(!tr.children.length){document.getElementById('gnote').hidden=false;document.querySelectorAll('.gal .nv').forEach(function(b){b.hidden=true})}}
+function probe(n,k,miss){
+ if(k>=E.length){return miss>=2?fin():probe(n+1,0,miss+1)}
+ var m=new Image();m.onload=function(){add(m.src);probe(n+1,0,0)};m.onerror=function(){probe(n,k+1,miss)};m.src='works/'+n+'.'+E[k]}
+fetch('works/').then(function(r){return r.ok?r.text():''}).then(function(t){
+ var L=[],re=/href="([^"?#]+)"/g,x;
+ while((x=re.exec(t))){var f=decodeURIComponent(x[1]);if(R.test(f))L.push(f.split('/').pop())}
+ if(L.length){L.sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})});L.forEach(function(f){add('works/'+encodeURIComponent(f))})}else probe(1,0,0)
+}).catch(function(){probe(1,0,0)});
+function go(d){tr.scrollBy({left:d*tr.clientWidth*.8,behavior:'smooth'})}
+document.querySelector('.gal .nv.p').onclick=function(){go(-1)};
+document.querySelector('.gal .nv.n').onclick=function(){go(1)};
+document.querySelectorAll('.grid').forEach(function(g){var w=document.createElement('div');w.className='gw';g.parentNode.insertBefore(w,g);w.appendChild(g);
+[['p','‹','Назад',-1],['n','›','Вперёд',1]].forEach(function(a){var b=document.createElement('button');b.className='nv '+a[0];b.textContent=a[1];b.setAttribute('aria-label',a[2]);b.onclick=function(){g.scrollBy({left:a[3]*g.clientWidth*.86,behavior:'smooth'})};w.appendChild(b)})});
+})();
+</script>
+</body>
+</html>
